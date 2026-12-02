@@ -3,948 +3,586 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description"
-content="School Countdown — a live DeWitt, Michigan school-year countdown with school days, breaks, schedules, weather, statistics and planning tools.">
-
-<meta name="theme-color" content="#101827">
-
+<meta name="description" content="School Countdown — school-year dates, countdowns, schedules, weather, school days and planning tools for DeWitt, Michigan.">
 <title>School Countdown — DeWitt, Michigan</title>
 
 <style>
 :root{
   --bg:#08111f;
-  --bg2:#0d1830;
-  --panel:#111e33;
-  --panel2:#172640;
-  --text:#f5f8ff;
-  --muted:#9eacc4;
-  --accent:#67e8f9;
-  --accent2:#818cf8;
-  --good:#4ade80;
-  --warn:#fbbf24;
-  --bad:#fb7185;
-  --border:rgba(255,255,255,.10);
-  --shadow:0 18px 60px rgba(0,0,0,.28);
-  --radius:22px;
+  --bg2:#101d34;
+  --card:#142742;
+  --card2:#1a3550;
+  --text:#f4f7ff;
+  --muted:#a9b8d2;
+  --accent:#57e1f2;
+  --accent2:#6c8cff;
+  --good:#5fe39a;
+  --warn:#ffd166;
+  --danger:#ff7b8b;
+  --border:rgba(150,190,255,.20);
+  --shadow:0 18px 55px rgba(0,0,0,.25);
 }
 
 [data-theme="blue"]{
-  --bg:#061326;
-  --bg2:#0b2140;
-  --panel:#0d2948;
-  --panel2:#12385d;
-  --accent:#38bdf8;
-  --accent2:#60a5fa;
+  --bg:#061426;
+  --bg2:#0c2342;
+  --card:#12335a;
+  --card2:#17456f;
+  --accent:#5bd7ff;
+  --accent2:#638dff
 }
 
 [data-theme="neon"]{
-  --bg:#070a12;
-  --bg2:#111027;
-  --panel:#101426;
-  --panel2:#171c35;
-  --accent:#a3ff12;
-  --accent2:#f472b6;
+  --bg:#080d0b;
+  --bg2:#111b18;
+  --card:#13271e;
+  --card2:#17382a;
+  --accent:#71ffb0;
+  --accent2:#b16cff
 }
 
 [data-theme="green"]{
-  --bg:#07150f;
-  --bg2:#0b2418;
-  --panel:#0e2b1c;
-  --panel2:#123b26;
-  --accent:#4ade80;
-  --accent2:#22d3ee;
+  --bg:#07150d;
+  --bg2:#10251a;
+  --card:#163622;
+  --card2:#1d4930;
+  --accent:#73e69a;
+  --accent2:#70c8ff
 }
 
 [data-theme="sunset"]{
-  --bg:#1b0c10;
-  --bg2:#30121a;
-  --panel:#351822;
-  --panel2:#48212d;
-  --accent:#fb923c;
-  --accent2:#f472b6;
+  --bg:#170c13;
+  --bg2:#281424;
+  --card:#3a1d2b;
+  --card2:#4b2637;
+  --accent:#ffb36b;
+  --accent2:#ff72a7
 }
 
 [data-theme="frost"]{
-  --bg:#08151d;
-  --bg2:#0d2530;
-  --panel:#102d3b;
-  --panel2:#173b4d;
-  --accent:#bae6fd;
-  --accent2:#c4b5fd;
+  --bg:#07131d;
+  --bg2:#10283a;
+  --card:#173b50;
+  --card2:#1d5269;
+  --accent:#9cecff;
+  --accent2:#9caeff
 }
 
 [data-theme="light"]{
   --bg:#eef4fb;
   --bg2:#dce8f7;
-  --panel:#ffffff;
-  --panel2:#f3f7fc;
-  --text:#122033;
-  --muted:#5e6b7e;
-  --accent:#2563eb;
-  --accent2:#7c3aed;
-  --border:rgba(20,40,70,.13);
-  --shadow:0 18px 50px rgba(30,60,100,.12);
+  --card:#ffffff;
+  --card2:#eef5ff;
+  --text:#142238;
+  --muted:#5e6d84;
+  --accent:#087fba;
+  --accent2:#526fe5;
+  --border:rgba(35,70,120,.16);
+  --shadow:0 15px 45px rgba(25,55,90,.13)
 }
 
 *{
-  box-sizing:border-box;
+  box-sizing:border-box
+}
+
+html{
+  scroll-behavior:smooth
 }
 
 body{
   margin:0;
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-
-  color:var(--text);
-
-  background:
-    radial-gradient(
-      circle at 10% 0%,
-      color-mix(in srgb,var(--accent) 13%,transparent),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 90% 10%,
-      color-mix(in srgb,var(--accent2) 13%,transparent),
-      transparent 28%
-    ),
-    linear-gradient(135deg,var(--bg),var(--bg2));
-
   min-height:100vh;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(65,190,255,.13),transparent 30%),
+    radial-gradient(circle at 85% 30%,rgba(110,100,255,.12),transparent 32%),
+    linear-gradient(145deg,var(--bg),var(--bg2));
+  color:var(--text)
 }
 
-button,
-select,
-input{
-  font:inherit;
+button,select,input{
+  font:inherit
 }
 
 button{
-  cursor:pointer;
-}
-
-a{
-  color:inherit;
+  cursor:pointer
 }
 
 .app{
-  max-width:1450px;
+  max-width:1180px;
   margin:auto;
-  padding:18px;
+  padding:22px
 }
 
-/* HEADER */
-
-.header{
+.topbar{
   display:flex;
-  gap:16px;
   align-items:center;
   justify-content:space-between;
-
-  padding:16px 18px;
-
+  gap:18px;
+  padding:18px 20px;
   border:1px solid var(--border);
-  background:color-mix(in srgb,var(--panel) 88%,transparent);
-
+  border-radius:30px;
+  background:rgba(20,39,66,.72);
   backdrop-filter:blur(16px);
-
-  border-radius:24px;
-
-  box-shadow:var(--shadow);
-
-  position:sticky;
-  top:12px;
-  z-index:20;
+  box-shadow:var(--shadow)
 }
 
 .brand{
   display:flex;
   align-items:center;
-  gap:14px;
-  min-width:0;
+  gap:15px
 }
 
 .logo{
-  width:48px;
-  height:48px;
-
-  border-radius:15px;
-
+  width:64px;
+  height:64px;
+  border-radius:21px;
   display:grid;
   place-items:center;
-
-  background:
-    linear-gradient(135deg,var(--accent),var(--accent2));
-
-  color:#07111d;
-
-  font-weight:950;
-  font-size:20px;
-
-  box-shadow:
-    0 0 28px color-mix(
-      in srgb,
-      var(--accent) 30%,
-      transparent
-    );
+  font-size:30px;
+  font-weight:900;
+  color:#06111e;
+  background:linear-gradient(135deg,var(--accent),var(--accent2))
 }
 
-.brand small{
-  display:block;
+.eyebrow{
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:900;
   color:var(--muted);
-  font-weight:800;
-  letter-spacing:.12em;
-  font-size:10px;
+  text-transform:uppercase
 }
 
 .brand h1{
-  font-size:clamp(19px,4vw,29px);
-  margin:2px 0 0;
-  white-space:nowrap;
+  margin:5px 0 0;
+  font-size:25px
 }
 
-.headerRight{
+.theme{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:13px 17px;
+  border-radius:16px;
+  min-width:130px
+}
+
+nav{
   display:flex;
   gap:10px;
-  align-items:center;
-}
-
-.clock{
-  font-weight:800;
-  text-align:right;
-  white-space:nowrap;
-}
-
-.clock .date{
-  font-size:11px;
-  color:var(--muted);
-}
-
-select,
-.control{
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--text);
-  border-radius:12px;
-  padding:10px 12px;
-  outline:none;
-}
-
-/* NAV */
-
-.nav{
-  display:flex;
-  gap:8px;
   overflow:auto;
-  padding:14px 2px;
-  scrollbar-width:none;
+  padding:15px 2px 8px;
+  scrollbar-width:none
 }
 
-.nav button{
-  border:1px solid var(--border);
-  background:var(--panel);
-  color:var(--muted);
+nav::-webkit-scrollbar{
+  display:none
+}
 
-  padding:11px 16px;
-
-  border-radius:999px;
-
-  font-weight:850;
+.navbtn{
   white-space:nowrap;
+  border:1px solid var(--border);
+  background:rgba(13,29,51,.78);
+  color:var(--muted);
+  font-weight:850;
+  padding:13px 21px;
+  border-radius:30px
 }
 
-.nav button.active,
-.nav button:hover{
+.navbtn.active,
+.navbtn:hover{
   background:var(--accent);
-  color:#06111d;
-  border-color:transparent;
+  color:#06131d;
+  border-color:transparent
 }
-
-/* PAGES */
 
 .page{
-  display:none;
+  display:none
 }
 
 .page.active{
-  display:block;
+  display:block
 }
 
-/* STATUS */
+.hero,
+.card{
+  border:1px solid var(--border);
+  border-radius:28px;
+  background:linear-gradient(
+    145deg,
+    rgba(25,52,78,.9),
+    rgba(13,28,50,.92)
+  );
+  box-shadow:var(--shadow)
+}
+
+.hero{
+  padding:30px;
+  margin-top:10px
+}
+
+.hero h2{
+  font-size:48px;
+  line-height:1.02;
+  margin:12px 0
+}
+
+.hero p{
+  font-size:18px;
+  color:var(--muted);
+  max-width:760px;
+  line-height:1.5
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px
+}
+
+.btn{
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  padding:13px 19px;
+  border-radius:17px;
+  font-weight:850
+}
+
+.btn.primary{
+  background:var(--accent);
+  color:#07131c;
+  border-color:transparent
+}
+
+.btn:hover{
+  transform:translateY(-1px)
+}
 
 .status{
-  border:1px solid color-mix(
-    in srgb,
-    var(--accent) 40%,
-    var(--border)
-  );
-
-  background:
-    linear-gradient(
-      110deg,
-      color-mix(in srgb,var(--accent) 13%,var(--panel)),
-      var(--panel)
-    );
-
-  border-radius:24px;
-
-  padding:18px;
-  margin-bottom:16px;
-
-  display:grid;
-  grid-template-columns:1fr auto;
-
-  gap:14px;
-
-  align-items:center;
+  margin-top:22px;
+  padding:28px;
+  border-radius:27px;
+  border:1px solid rgba(87,225,242,.55);
+  background:rgba(12,35,55,.58)
 }
 
-.status .label{
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.14em;
-  color:var(--accent);
-  font-weight:950;
+.status h3{
+  margin:7px 0;
+  font-size:27px
 }
 
-.status h2{
-  margin:5px 0 3px;
-  font-size:clamp(18px,4vw,27px);
-}
-
-.status p{
-  margin:0;
-  color:var(--muted);
-}
-
-.timer{
-  font-variant-numeric:tabular-nums;
-  font-size:clamp(25px,6vw,42px);
+.status .timer{
+  font-size:38px;
   font-weight:950;
   color:var(--accent);
-  text-align:right;
+  font-variant-numeric:tabular-nums
 }
 
-/* GRID */
+.label{
+  color:var(--accent);
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:13px
+}
 
 .grid{
   display:grid;
-  gap:16px;
-}
-
-.g2{
   grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:20px
 }
 
-.g3{
+.grid3{
+  display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-top:20px
 }
-
-.g4{
-  grid-template-columns:repeat(4,minmax(0,1fr));
-}
-
-/* CARDS */
 
 .card{
-  background:
-    linear-gradient(145deg,var(--panel),var(--panel2));
-
-  border:1px solid var(--border);
-
-  border-radius:var(--radius);
-
-  padding:20px;
-
-  box-shadow:var(--shadow);
+  padding:24px
 }
 
 .card h3{
-  margin:0 0 7px;
+  margin:0 0 9px;
+  font-size:21px
+}
 
-  font-size:14px;
-
+.card p{
   color:var(--muted);
-
-  text-transform:uppercase;
-
-  letter-spacing:.09em;
+  line-height:1.5
 }
 
 .big{
-  font-size:clamp(28px,6vw,48px);
+  font-size:40px;
   font-weight:950;
-  letter-spacing:-.03em;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums
 }
 
-.sub{
-  color:var(--muted);
+.medium{
+  font-size:25px;
+  font-weight:900
+}
+
+.muted{
+  color:var(--muted)
+}
+
+.progress{
+  height:12px;
+  border-radius:99px;
+  background:rgba(150,190,255,.13);
+  overflow:hidden;
+  margin:15px 0 8px
+}
+
+.progress>div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:99px;
+  transition:width .4s
+}
+
+.kpi{
   font-size:13px;
-  line-height:1.5;
+  color:var(--muted)
+}
+
+.list{
+  display:grid;
+  gap:10px;
+  margin-top:15px
 }
 
 .row{
   display:flex;
   justify-content:space-between;
+  gap:15px;
   align-items:center;
-  gap:12px;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:rgba(7,18,33,.22)
 }
 
-/* HERO */
-
-.hero{
-  padding:28px;
-  min-height:300px;
-
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb,var(--accent) 17%,var(--panel)),
-      var(--panel) 58%,
-      color-mix(in srgb,var(--accent2) 10%,var(--panel))
-    );
-
-  overflow:hidden;
-
-  position:relative;
+.row strong{
+  font-size:14px
 }
 
-.hero:after{
-  content:"";
-
-  position:absolute;
-
-  width:280px;
-  height:280px;
-
-  border-radius:50%;
-
-  right:-90px;
-  top:-90px;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--accent) 13%,
-      transparent
-    );
-
-  filter:blur(8px);
-}
-
-.heroContent{
-  position:relative;
-  z-index:1;
-}
-
-.eyebrow{
-  color:var(--accent);
-  font-weight:950;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  font-size:11px;
-}
-
-.hero h2{
-  font-size:clamp(31px,8vw,68px);
-  line-height:.95;
-  margin:9px 0;
-  max-width:850px;
-}
-
-.hero p{
-  max-width:720px;
+.row span{
   color:var(--muted);
-  font-size:15px;
+  text-align:right
 }
 
-/* BUTTONS */
+.section-title{
+  margin:25px 0 4px;
+  font-size:28px
+}
 
-.actions{
+.controls{
   display:flex;
   flex-wrap:wrap;
   gap:9px;
-  margin-top:18px;
+  margin:16px 0
 }
-
-.btn{
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:var(--text);
-
-  padding:10px 14px;
-
-  border-radius:12px;
-
-  font-weight:850;
-}
-
-.btn.primary{
-  background:var(--accent);
-  color:#06111d;
-  border-color:transparent;
-}
-
-.btn:hover{
-  transform:translateY(-1px);
-}
-
-/* COUNTDOWNS */
-
-.countdown{
-  font-variant-numeric:tabular-nums;
-  font-weight:950;
-  font-size:27px;
-  color:var(--accent);
-  margin:7px 0;
-}
-
-.progress{
-  height:9px;
-
-  background:rgba(255,255,255,.08);
-
-  border-radius:999px;
-
-  overflow:hidden;
-
-  margin:11px 0 6px;
-}
-
-.progress>span{
-  display:block;
-  height:100%;
-
-  background:
-    linear-gradient(
-      90deg,
-      var(--accent),
-      var(--accent2)
-    );
-
-  border-radius:999px;
-}
-
-.percent{
-  font-size:12px;
-  color:var(--muted);
-}
-
-/* KPI */
-
-.kpi{
-  display:flex;
-  align-items:baseline;
-  gap:7px;
-}
-
-.kpi .num{
-  font-size:38px;
-  font-weight:950;
-}
-
-.kpi .unit{
-  color:var(--muted);
-  font-size:12px;
-  font-weight:800;
-}
-
-/* LISTS */
-
-.list{
-  display:grid;
-  gap:9px;
-}
-
-.item{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-
-  padding:12px;
-
-  border:1px solid var(--border);
-
-  border-radius:14px;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--panel2) 60%,
-      transparent
-    );
-}
-
-.item strong{
-  font-size:13px;
-}
-
-.item span{
-  font-size:12px;
-  color:var(--muted);
-  text-align:right;
-}
-
-/* SECTION TITLES */
-
-.sectionTitle{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:end;
-
-  margin:24px 0 10px;
-}
-
-.sectionTitle h2{
-  margin:0;
-  font-size:22px;
-}
-
-.sectionTitle p{
-  margin:0;
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* PILLS */
 
 .pill{
-  display:inline-block;
-
-  padding:5px 9px;
-
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  padding:10px 14px;
   border-radius:999px;
-
-  background:
-    color-mix(
-      in srgb,
-      var(--accent) 13%,
-      transparent
-    );
-
-  color:var(--accent);
-
-  font-size:10px;
-
-  font-weight:950;
-
-  text-transform:uppercase;
-
-  letter-spacing:.06em;
+  font-weight:800
 }
 
-/* SCHEDULE */
-
-.schedule{
-  display:grid;
-  gap:8px;
-}
-
-.block{
-  display:grid;
-
-  grid-template-columns:
-    82px
-    1fr
-    100px;
-
-  gap:10px;
-
-  align-items:center;
-
-  border:1px solid var(--border);
-
-  border-radius:14px;
-
-  padding:12px;
-
-  background:var(--panel2);
-}
-
-.block.now{
-  border-color:var(--accent);
-
-  box-shadow:
-    0 0 0 1px
-    color-mix(
-      in srgb,
-      var(--accent) 25%,
-      transparent
-    );
-}
-
-.block .time{
-  font-size:12px;
-  color:var(--muted);
-  font-weight:800;
-}
-
-.block .name{
-  font-weight:950;
-}
-
-.block .mins{
-  text-align:right;
-  color:var(--muted);
-  font-size:11px;
-}
-
-/* TABS */
-
-.tabs{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-
-.tabs button{
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:var(--muted);
-
-  padding:9px 13px;
-
-  border-radius:11px;
-
-  font-weight:850;
-}
-
-.tabs button.active{
+.pill.active{
   background:var(--accent);
-  color:#07111d;
+  color:#07131c;
+  border-color:transparent
 }
 
-/* WEATHER */
+.table-wrap{
+  overflow:auto;
+  border:1px solid var(--border);
+  border-radius:18px
+}
 
-.weatherHero{
-  display:flex;
-  align-items:center;
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:640px
+}
+
+th,td{
+  text-align:left;
+  padding:13px 14px;
+  border-bottom:1px solid var(--border)
+}
+
+th{
+  color:var(--accent);
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase
+}
+
+td{
+  color:var(--muted)
+}
+
+td strong{
+  color:var(--text)
+}
+
+.formgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px
+}
+
+.field{
+  display:grid;
+  gap:7px
+}
+
+.field label{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:800
+}
+
+input,select{
+  width:100%;
+  padding:13px 14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  outline:none
+}
+
+.notice{
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(87,225,242,.09);
+  border:1px solid rgba(87,225,242,.25);
+  color:var(--muted);
+  line-height:1.5
+}
+
+.weather-current{
+  display:grid;
+  grid-template-columns:auto 1fr;
   gap:20px;
+  align-items:center
 }
 
-.weatherIcon{
-  font-size:54px;
-}
-
-.temp{
-  font-size:48px;
-  font-weight:950;
+.weather-icon{
+  font-size:55px
 }
 
 .forecast{
   display:grid;
-
-  grid-template-columns:
-    repeat(7,minmax(130px,1fr));
-
-  gap:9px;
-
-  overflow:auto;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px
 }
 
 .day{
-  min-width:130px;
-}
-
-.day .dow{
-  font-weight:950;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:rgba(6,16,29,.24)
 }
 
 .day .date{
-  font-size:11px;
+  font-weight:900
+}
+
+.day .temps{
+  font-size:23px;
+  font-weight:900;
+  margin:10px 0
+}
+
+.day small{
   color:var(--muted);
+  display:block;
+  line-height:1.5
 }
-
-.day .hi{
-  font-size:25px;
-  font-weight:950;
-}
-
-.day .lo{
-  color:var(--muted);
-}
-
-.day .desc{
-  font-size:11px;
-  min-height:34px;
-  margin-top:5px;
-}
-
-.day .tag{
-  margin-top:8px;
-}
-
-.snow{
-  color:var(--accent);
-}
-
-/* NOTICE */
-
-.notice{
-  padding:12px 14px;
-
-  border-left:3px solid var(--warn);
-
-  background:
-    color-mix(
-      in srgb,
-      var(--warn) 8%,
-      var(--panel)
-    );
-
-  border-radius:10px;
-
-  color:var(--muted);
-
-  font-size:12px;
-
-  line-height:1.5;
-}
-
-/* MODAL */
-
-.modal{
-  position:fixed;
-  inset:0;
-
-  background:rgba(0,0,0,.68);
-
-  display:none;
-
-  align-items:center;
-  justify-content:center;
-
-  padding:20px;
-
-  z-index:50;
-}
-
-.modal.open{
-  display:flex;
-}
-
-.modalBox{
-  max-width:720px;
-  width:100%;
-
-  max-height:88vh;
-
-  overflow:auto;
-
-  background:var(--panel);
-
-  border:1px solid var(--border);
-
-  border-radius:24px;
-
-  padding:22px;
-
-  box-shadow:var(--shadow);
-}
-
-/* FOOTER */
 
 footer{
-  padding:30px 8px 50px;
-
-  color:var(--muted);
-
-  font-size:11px;
-
   text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:35px 10px 20px
 }
 
-/* MOBILE */
-
-@media(max-width:900px){
-
-  .g4{
-    grid-template-columns:
-      repeat(2,minmax(0,1fr));
-  }
-
-  .g3{
-    grid-template-columns:
-      repeat(2,minmax(0,1fr));
-  }
-
-  .headerRight .clock{
-    display:none;
-  }
-}
-
-@media(max-width:650px){
-
+@media(max-width:800px){
   .app{
-    padding:10px;
+    padding:13px
   }
 
-  .header{
-    top:7px;
-    padding:12px;
-  }
-
-  .brand h1{
-    font-size:18px;
-  }
-
-  .brand small{
-    font-size:8px;
-  }
-
-  .logo{
-    width:40px;
-    height:40px;
-  }
-
-  .g2,
-  .g3,
-  .g4{
-    grid-template-columns:1fr;
-  }
-
-  .status{
-    grid-template-columns:1fr;
-  }
-
-  .timer{
-    text-align:left;
+  .topbar{
+    border-radius:23px
   }
 
   .hero{
-    padding:21px;
-    min-height:320px;
+    padding:22px
   }
 
-  .block{
-    grid-template-columns:
-      68px
-      1fr;
+  .hero h2{
+    font-size:38px
   }
 
-  .block .mins{
-    display:none;
-  }
-
-  .weatherHero{
-    align-items:flex-start;
+  .grid,
+  .grid3{
+    grid-template-columns:1fr
   }
 
   .forecast{
-    grid-template-columns:
-      repeat(7,130px);
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+
+  .formgrid{
+    grid-template-columns:1fr
+  }
+
+  .big{
+    font-size:33px
+  }
+}
+
+@media(max-width:500px){
+  .logo{
+    width:54px;
+    height:54px;
+    font-size:25px
+  }
+
+  .brand h1{
+    font-size:21px
+  }
+
+  .hero h2{
+    font-size:32px
+  }
+
+  .forecast{
+    grid-template-columns:1fr
+  }
+
+  .row{
+    align-items:flex-start;
+    flex-direction:column
+  }
+
+  .row span{
+    text-align:left
   }
 }
 </style>
@@ -954,614 +592,609 @@ footer{
 
 <div class="app">
 
-<!-- HEADER -->
-
-<header class="header">
-
+<header class="topbar">
   <div class="brand">
-
-    <div class="logo">
-      SC
-    </div>
+    <div class="logo">SC</div>
 
     <div>
-      <small>SCHOOL COUNTDOWN</small>
-
-      <h1>
-        DeWitt, Michigan
-      </h1>
+      <div class="eyebrow">School Countdown</div>
+      <h1>DeWitt, Michigan</h1>
     </div>
-
   </div>
 
-  <div class="headerRight">
-
-    <div class="clock">
-
-      <div id="clock">
-        --:--:--
-      </div>
-
-      <div class="date" id="date">
-        Loading...
-      </div>
-
-    </div>
-
-    <select id="themeSelect" aria-label="Theme">
-
-      <option value="dark">
-        Dark
-      </option>
-
-      <option value="blue">
-        Blue
-      </option>
-
-      <option value="neon">
-        Neon
-      </option>
-
-      <option value="green">
-        Green
-      </option>
-
-      <option value="sunset">
-        Sunset
-      </option>
-
-      <option value="frost">
-        Frost
-      </option>
-
-      <option value="light">
-        Light
-      </option>
-
-    </select>
-
-  </div>
-
+  <select class="theme" id="themeSelect">
+    <option value="dark">Dark</option>
+    <option value="blue">Blue</option>
+    <option value="neon">Neon</option>
+    <option value="green">Green</option>
+    <option value="sunset">Sunset</option>
+    <option value="frost">Frost</option>
+    <option value="light">Light</option>
+  </select>
 </header>
 
-
-<!-- NAVIGATION -->
-
-<nav class="nav" id="nav">
-
-  <button
-    data-page="home"
-    class="active">
-    Home
-  </button>
-
-  <button data-page="countdown">
-    Countdowns
-  </button>
-
-  <button data-page="school">
-    School Days
-  </button>
-
-  <button data-page="stats">
-    Stats
-  </button>
-
-  <button data-page="weather">
-    Weather
-  </button>
-
-  <button data-page="schedule">
-    Schedule
-  </button>
-
-  <button data-page="tools">
-    Tools
-  </button>
-
+<nav id="nav">
+  <button class="navbtn active" data-page="home">Home</button>
+  <button class="navbtn" data-page="countdowns">Countdowns</button>
+  <button class="navbtn" data-page="days">School Days</button>
+  <button class="navbtn" data-page="stats">Stats</button>
+  <button class="navbtn" data-page="weather">Weather</button>
+  <button class="navbtn" data-page="tools">Tools</button>
+  <button class="navbtn" data-page="schedule">Schedule</button>
 </nav>
 
+<main>
 
-<!-- LIVE STATUS -->
+<section class="page active" id="home">
 
-<div class="status">
+  <div class="status">
+    <div class="label">LIVE SCHOOL STATUS</div>
 
-  <div>
+    <h3 id="statusTitle">
+      Checking schedule…
+    </h3>
 
-    <div class="label">
-      Live school status
+    <p id="statusText" class="muted">
+      Calculating the current school-day status.
+    </p>
+
+    <div class="timer" id="statusTimer">
+      --:--:--
+    </div>
+  </div>
+
+  <div class="hero">
+
+    <div class="eyebrow">
+      Your school-year timer
     </div>
 
-    <h2 id="statusTitle">
-      Loading schedule...
+    <h2>
+      School Countdown
     </h2>
 
-    <p id="statusText">
-      Calculating the current school-day status.
+    <p>
+      Live school-year timing, important dates, school days,
+      schedules, weather and planning tools for DeWitt.
+    </p>
+
+    <div class="actions">
+
+      <button class="btn primary" data-go="countdowns">
+        View countdowns
+      </button>
+
+      <button class="btn" data-go="tools">
+        Date calculator
+      </button>
+
+      <button class="btn" data-go="weather">
+        Live weather
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="label">
+        TIME UNTIL THE LAST DAY
+      </div>
+
+      <div class="big" id="homeLastDay">
+        --
+      </div>
+
+      <p>
+        Friday, June 4, 2027 • final scheduled day
+      </p>
+
+      <div class="progress">
+        <div id="yearProgress"></div>
+      </div>
+
+      <div class="kpi" id="yearProgressText">
+        --% completed
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="label">
+        WINTER BREAK
+      </div>
+
+      <div class="big" id="homeWinter">
+        --
+      </div>
+
+      <p>
+        Break begins after dismissal on Thursday,
+        December 17, 2026.
+      </p>
+
+      <div class="progress">
+        <div id="winterProgress"></div>
+      </div>
+
+      <div class="kpi" id="winterText">
+        --
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="grid3">
+
+    <div class="card">
+      <div class="label">SCHOOL DAYS REMAINING</div>
+      <div class="big" id="homeDays">--</div>
+      <p>Scheduled classroom days remaining.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">CURRENT DATE</div>
+      <div class="medium" id="homeDate">--</div>
+      <p id="homeTime">--</p>
+    </div>
+
+    <div class="card">
+      <div class="label">CURRENT TERM</div>
+      <div class="medium">NW2</div>
+      <p>October 27, 2026 – January 15, 2027</p>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <div class="label">
+      PANTHER FACT
+    </div>
+
+    <div class="medium" id="fact">
+      --
+    </div>
+
+    <p>
+      Rotating general facts about panthers.
     </p>
 
   </div>
 
-  <div
-    class="timer"
-    id="nextBell">
-    --:--:--
+</section>
+
+<section class="page" id="countdowns">
+
+  <h2 class="section-title">
+    School-Year Countdowns
+  </h2>
+
+  <p class="muted">
+    All progress bars show <strong>percent completed</strong>,
+    not percent remaining.
+  </p>
+
+  <div id="countdownGrid" class="grid"></div>
+
+</section>
+
+<section class="page" id="days">
+
+  <h2 class="section-title">
+    School Days
+  </h2>
+
+  <div class="grid3">
+
+    <div class="card">
+      <div class="label">SCHOOL DAYS COMPLETED</div>
+      <div class="big" id="completedDays">--</div>
+      <p>Out of 180 scheduled days.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">SCHOOL DAYS REMAINING</div>
+      <div class="big" id="remainingDays">--</div>
+      <p>Scheduled days from today through June 4.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">YEAR PROGRESS</div>
+      <div class="big" id="dayPercent">--%</div>
+      <p>Based on scheduled school days.</p>
+    </div>
+
   </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <h3>
+      Monthly School-Day Breakdown
+    </h3>
+
+    <div id="monthTable"></div>
+
+  </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <h3>
+      Today's Schedule Status
+    </h3>
+
+    <div id="todaySchedule"></div>
+
+  </div>
+
+</section>
+
+<section class="page" id="stats">
+
+  <h2 class="section-title">
+    School-Year Stats
+  </h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="label">CALENDAR TIME LEFT</div>
+      <div class="big" id="statCalendar">--</div>
+      <p>Until the final school day ends.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">SCHOOL DAYS LEFT</div>
+      <div class="big" id="statSchoolDays">--</div>
+      <p>Scheduled classroom days.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">SCHOOL HOURS LEFT</div>
+      <div class="big" id="statSchoolHours">--</div>
+      <p>Building time, including passing, seminar and lunch.</p>
+    </div>
+
+    <div class="card">
+      <div class="label">CLASS INSTRUCTION LEFT</div>
+      <div class="big" id="statInstruction">--</div>
+      <p>Instructional minutes excluding lunch, seminar and passing.</p>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <h3>
+      What Makes Up the Remaining Time?
+    </h3>
+
+    <div id="remainingBreakdown"></div>
+
+  </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <h3>
+      School-Year Progress
+    </h3>
+
+    <div class="progress">
+      <div id="statsProgress"></div>
+    </div>
+
+    <p id="statsProgressText" class="muted">
+      --
+    </p>
+
+  </div>
+
+</section>
+
+<section class="page" id="weather">
+
+  <h2 class="section-title">
+    Live DeWitt Weather
+  </h2>
+
+  <div class="notice">
+    Weather is loaded from live National Weather Service data
+    when available. The snow-closure number below is an unofficial
+    dashboard estimate and is <strong>not</strong> a school-district decision.
+  </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <div class="actions">
+
+      <button class="btn primary" id="refreshWeather">
+        Refresh weather
+      </button>
+
+      <button class="btn" id="weatherView7">
+        7-Day
+      </button>
+
+      <button class="btn" id="weatherViewRisk">
+        Snow Risk
+      </button>
+
+    </div>
+
+    <div id="weatherCurrent" style="margin-top:20px">
+      Loading live weather…
+    </div>
+
+    <div id="weatherForecast"></div>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <div class="label">
+        UNOFFICIAL SNOW/CLOSURE ESTIMATE
+      </div>
+
+      <div class="big" id="snowRisk">
+        --%
+      </div>
+
+      <p id="snowRiskText">
+        Waiting for forecast data.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="label">
+        COMMUTE WATCH
+      </div>
+
+      <div class="medium" id="commuteWatch">
+        Checking…
+      </div>
+
+      <p id="commuteText" class="muted">
+        Checking temperature and precipitation.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="page" id="tools">
+
+  <h2 class="section-title">
+    Date Calculator
+  </h2>
+
+  <div class="card">
+
+    <div class="formgrid">
+
+      <div class="field">
+
+        <label for="calcDate">
+          Choose a date
+        </label>
+
+        <input id="calcDate" type="date">
+
+      </div>
+
+      <div class="field">
+
+        <label for="calcTime">
+          Optional time
+        </label>
+
+        <input id="calcTime" type="time" value="14:25">
+
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button class="btn primary" id="calculate">
+        Calculate
+      </button>
+
+      <button class="btn" id="useLastDay">
+        Use last day
+      </button>
+
+      <button class="btn" id="useWinter">
+        Use winter break
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="calcResult" class="grid" style="margin-top:18px"></div>
+
+</section>
+
+<section class="page" id="schedule">
+
+  <h2 class="section-title">
+    School Schedule
+  </h2>
+
+  <div class="controls">
+
+    <button class="pill active" id="fullDayBtn">
+      Full Day
+    </button>
+
+    <button class="pill" id="halfDayBtn">
+      Half Day
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <div class="label" id="scheduleTotal">
+      415 MINUTES
+    </div>
+
+    <h3 id="scheduleHeading">
+      Full-Day Schedule
+    </h3>
+
+    <div id="scheduleTable"></div>
+
+  </div>
+
+  <div class="card" style="margin-top:18px">
+
+    <h3>
+      2026–2027 Terms
+    </h3>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Dates</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td><strong>NW1</strong></td>
+            <td>Aug. 24 – Oct. 23, 2026</td>
+          </tr>
+
+          <tr>
+            <td><strong>NW2</strong></td>
+            <td>Oct. 27, 2026 – Jan. 15, 2027</td>
+          </tr>
+
+          <tr>
+            <td><strong>NW3</strong></td>
+            <td>Jan. 19 – Mar. 25, 2027</td>
+          </tr>
+
+          <tr>
+            <td><strong>NW4</strong></td>
+            <td>Apr. 5 – Jun. 4, 2027</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  School Countdown • DeWitt, Michigan • 2026–2027
+  • Weather is informational and not an official school closure notice.
+</footer>
 
 </div>
 
-
-<main>
-
-
-<!-- ========================= -->
-<!-- HOME -->
-<!-- ========================= -->
-
-<section
-  class="page active"
-  id="home">
-
-  <div class="grid g2">
-
-    <div class="card hero">
-
-      <div class="heroContent">
-
-        <div class="eyebrow">
-          Your school-year timer
-        </div>
-
-        <h2>
-          School Countdown
-        </h2>
-
-        <p>
-          Live school-year timing, important dates,
-          school days, schedules, weather and planning
-          tools for DeWitt.
-        </p>
-
-      </div>
-
-      <div class="heroContent actions">
-
-        <button
-          class="btn primary"
-          onclick="showPage('countdown')">
-          View countdowns
-        </button>
-
-        <button
-          class="btn"
-          onclick="showPage('tools')">
-          Date calculator
-        </button>
-
-        <button
-          class="btn"
-          onclick="showPage('weather')">
-          Live weather
-        </button>
-
-      </div>
-
-    </div>
-
-
-    <div class="grid">
-
-      <div class="card">
-
-        <h3>
-          Time until the last day
-        </h3>
-
-        <div
-          class="countdown"
-          id="homeLast">
-          --
-        </div>
-
-        <div
-          class="sub"
-          id="homeLastDate">
-          June 4, 2027
-        </div>
-
-        <div class="progress">
-
-          <span
-            id="homeLastBar"
-            style="width:0%">
-          </span>
-
-        </div>
-
-        <div
-          class="percent"
-          id="homeLastPct">
-          0% completed
-        </div>
-
-      </div>
-
-
-      <div class="grid g2">
-
-        <div class="card">
-
-          <h3>
-            School days
-          </h3>
-
-          <div
-            class="big"
-            id="homeDays">
-            --
-          </div>
-
-          <div class="sub">
-            remaining
-          </div>
-
-        </div>
-
-
-        <div class="card">
-
-          <h3>
-            Next milestone
-          </h3>
-
-          <div
-            class="countdown"
-            id="homeNext">
-            --
-          </div>
-
-          <div
-            class="sub"
-            id="homeNextName">
-            Loading...
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <div class="sectionTitle">
-
-    <div>
-
-      <h2>
-        Quick countdowns
-      </h2>
-
-      <p>
-        Percentages show progress completed,
-        not time remaining.
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div
-    class="grid g4"
-    id="homeQuick">
-  </div>
-
-
-  <div class="sectionTitle">
-
-    <div>
-
-      <h2>
-        School year at a glance
-      </h2>
-
-    </div>
-
-  </div>
-
-
-  <div class="grid g4">
-
-    <div class="card">
-
-      <h3>
-        School year
-      </h3>
-
-      <div class="kpi">
-
-        <div
-          class="num"
-          id="yearDays">
-          --
-        </div>
-
-        <div class="unit">
-          days remaining
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <div class="card">
-
-      <h3>
-        Current school day
-      </h3>
-
-      <div class="kpi">
-
-        <div
-          class="num"
-          id="dayNumber">
-          --
-        </div>
-
-        <div class="unit">
-          of 180
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <div class="card">
-
-      <h3>
-        School progress
-      </h3>
-
-      <div class="kpi">
-
-        <div
-          class="num"
-          id="schoolPct">
-          --
-        </div>
-
-        <div class="unit">
-          complete
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <div class="card">
-
-      <h3>
-        Today
-      </h3>
-
-      <div class="kpi">
-
-        <div
-          class="num"
-          id="todayType">
-          --
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- ========================= -->
-<!-- COUNTDOWN -->
-<!-- ========================= -->
-
-<section
-  class="page"
-  id="countdown">
-
-  <div class="card hero">
-
-    <div class="heroContent">
-
-      <div class="eyebrow">
-        Countdown center
-      </div>
-
-      <h2>
-        Everything left in the school year.
-      </h2>
-
-      <p>
-        Each card updates automatically.
-        Use Details to open the same calculator
-        used by the Tools page.
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div class="sectionTitle">
-
-    <div>
-
-      <h2>
-        Major milestones
-      </h2>
-
-      <p>
-        Tap a milestone for detailed school/calendar timing.
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div
-    class="grid g2"
-    id="majorCountdowns">
-  </div>
-
-
-  <div class="sectionTitle">
-
-    <div>
-
-      <h2>
-        More countdowns
-      </h2>
-
-    </div>
-
-  </div>
-
-
-  <div
-    class="grid g3"
-    id="moreCountdowns">
-  </div>
-
-</section>
-
-
-
-<!-- ========================= -->
-<!-- SCHOOL DAYS -->
-<!-- ========================= -->
-
-<section
-  class="page"
-  id="school">
-
-  <div class="sectionTitle">
-
-    <div>
-
-      <h2>
-        School Days
-      </h2>
-
-      <p>
-        Whole-year school time is the main tracker here.
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <div class="grid g3">
-
-    <div class="card">
-
-      <h3>
-        Total school time remaining
-      </h3>
-
-      <div
-        class="big"
-        id="schoolTime">
-        --
-      </div>
-
-      <div class="sub">
-        scheduled building time,
-        including passing periods
-      </div>
-
-    </div>
-
-
-    <div class="card">
-
-      <h3>
-        Instructional time remaining
-      </h3>
-
-      <div
-        class="big"
-        id="instructionTime">
-        --
-      </div>
-
-      <div class="sub">
-        classes excluding lunch,
-        seminar and passing
-      </div>
-
-    </div>
-
-
-    <div class="card">
-
-      <h3>
-        Passing time remaining
-      </h3>
-
-      <div
-        class="big"
-        id="passingTime">
-        --
-      </div>
-
-      <div class="sub">
-        scheduled passing periods
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <div
-    class="grid g4"
-    style="margin-top:16px">
-
-    <div class="card">
-
-      <h3>
-        Completed
-      </h3>
-
-      <div
-        class="big"
-        id="completedDays">
-        --
-      </div>
-
-      <div class="sub">
-        school days
-      </div>
-
-    </div>
-
-
-    <div class="card">
-
-      <h3>
-        Remaining
-      </h3>
-
-      <div
-        class="big"
-        id="remainingDays">
-        --
-    
+<script>
+"use strict";
+
+const TZ = "America/Detroit";
+
+const SCHOOL_START =
+  new Date("2026-08-24T00:00:00-04:00");
+
+const SCHOOL_END =
+  new Date("2027-06-04T10:42:00-04:00");
+
+const WINTER_START =
+  new Date("2026-12-18T00:00:00-05:00");
+
+const WINTER_END =
+  new Date("2027-01-04T07:30:00-05:00");
+
+const noSchool = new Set([
+  "2026-09-07",
+  "2026-10-26",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-12-18",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31",
+  "2027-01-01",
+  "2027-01-18",
+  "2027-02-15",
+  "2027-02-16",
+  "2027-03-26",
+  "2027-03-29",
+  "2027-03-30",
+  "2027-03-31",
+  "2027-04-01",
+  "2027-04-02",
+  "2027-05-31"
+]);
+
+const halfDays = new Set([
+  "2027-01-14",
+  "2027-01-15",
+  "2027-04-21",
+  "2027-05-19",
+  "2027-06-03",
+  "2027-06-04"
+]);
+
+const fullSchedule = [
+  ["B1","7:30 AM","8:54 AM",84],
+  ["Passing","8:54 AM","8:59 AM",5],
+  ["B2","8:59 AM","10:23 AM",84],
+  ["Passing","10:23 AM","10:28 AM",5],
+  ["Seminar","10:28 AM","10:57 AM",29],
+  ["Passing","10:57 AM","11:02 AM",5],
+  ["Lunch","11:02 AM","11:27 AM",25],
+  ["Passing","11:27 AM","11:32 AM",5],
+  ["B3","11:32 AM","12:56 PM",84],
+  ["Passing","12:56 PM","1:01 PM",5],
+  ["B4","1:01 PM","2:25 PM",84]
+];
+
+const halfSchedule = [
+  ["B1","7:30 AM","8:14 AM",44],
+  ["Passing","8:14 AM","8:19 AM",5],
+  ["B2","8:19 AM","9:03 AM",44],
+  ["Passing","9:03 AM","9:08 AM",5],
+  ["B3","9:08 AM","9:52 AM",44],
+  ["Passing","9:52 AM","9:57 AM",5],
+  ["B4","9:57 AM","10:42 AM",45]
+];
+
+function dateKey(d){
+  const y = d.getFullYear();
+  const m = String(d.getMo
