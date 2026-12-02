@@ -1197,4 +1197,2045 @@ const halfSchedule = [
 
 function dateKey(d){
   const y = d.getFullYear();
-  const m = String(d.getMo
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+
+  return `${y}-${m}-${day}`;
+}
+
+function localDateOnly(d){
+  return new Date(
+    d.getFullYear(),
+    d.getMonth(),
+    d.getDate()
+  );
+}
+
+function isWeekday(d){
+  const n = d.getDay();
+  return n !== 0 && n !== 6;
+}
+
+function isSchoolDay(d){
+
+  return (
+    isWeekday(d) &&
+    !noSchool.has(dateKey(d)) &&
+    d >= localDateOnly(SCHOOL_START) &&
+    d <= localDateOnly(SCHOOL_END)
+  );
+}
+
+function schoolMinutes(d){
+
+  if(!isSchoolDay(d)){
+    return 0;
+  }
+
+  return halfDays.has(dateKey(d))
+    ? 192
+    : 415;
+}
+
+function instructionMinutes(d){
+
+  if(!isSchoolDay(d)){
+    return 0;
+  }
+
+  return halfDays.has(dateKey(d))
+    ? 192
+    : 336;
+}
+
+function fmtDate(d){
+
+  return d.toLocaleDateString(
+    "en-US",
+    {
+      timeZone:TZ,
+      weekday:"long",
+      month:"long",
+      day:"numeric",
+      year:"numeric"
+    }
+  );
+}
+
+function formatDuration(ms){
+
+  if(ms <= 0){
+    return "0d 0h 0m";
+  }
+
+  let s = Math.floor(ms / 1000);
+
+  const d = Math.floor(s / 86400);
+  s %= 86400;
+
+  const h = Math.floor(s / 3600);
+  s %= 3600;
+
+  const m = Math.floor(s / 60);
+
+  return `${d}d ${h}h ${m}m`;
+}
+
+function hms(ms){
+
+  if(ms < 0){
+    ms = 0;
+  }
+
+  const s = Math.floor(ms / 1000);
+
+  const h = Math.floor(s / 3600);
+
+  const m = Math.floor(
+    (s % 3600) / 60
+  );
+
+  const sec = s % 60;
+
+  return [
+    h,
+    m,
+    sec
+  ].map(
+    v => String(v).padStart(2,"0")
+  ).join(":");
+}
+
+function pct(a,b){
+
+  if(b <= 0){
+    return 100;
+  }
+
+  return Math.max(
+    0,
+    Math.min(
+      100,
+      (a / b) * 100
+    )
+  );
+}
+
+function countSchoolDays(start,end){
+
+  let c = 0;
+
+  let d = new Date(
+    start.getFullYear(),
+    start.getMonth(),
+    start.getDate()
+  );
+
+  const e = new Date(
+    end.getFullYear(),
+    end.getMonth(),
+    end.getDate()
+  );
+
+  while(d <= e){
+
+    if(isSchoolDay(d)){
+      c++;
+    }
+
+    d.setDate(
+      d.getDate()+1
+    );
+  }
+
+  return c;
+}
+
+function schoolMinutesBetween(start,end){
+
+  let total = 0;
+
+  let d = new Date(
+    start.getFullYear(),
+    start.getMonth(),
+    start.getDate()
+  );
+
+  const e = new Date(
+    end.getFullYear(),
+    end.getMonth(),
+    end.getDate()
+  );
+
+  while(d <= e){
+
+    total += schoolMinutes(d);
+
+    d.setDate(
+      d.getDate()+1
+    );
+  }
+
+  return total;
+}
+
+function instructionMinutesBetween(start,end){
+
+  let total = 0;
+
+  let d = new Date(
+    start.getFullYear(),
+    start.getMonth(),
+    start.getDate()
+  );
+
+  const e = new Date(
+    end.getFullYear(),
+    end.getMonth(),
+    end.getDate()
+  );
+
+  while(d <= e){
+
+    total += instructionMinutes(d);
+
+    d.setDate(
+      d.getDate()+1
+    );
+  }
+
+  return total;
+}
+
+/* NAVIGATION */
+
+document.querySelectorAll(".navbtn")
+.forEach(btn => {
+
+  btn.addEventListener(
+    "click",
+    () => showPage(btn.dataset.page)
+  );
+
+});
+
+document.querySelectorAll("[data-go]")
+.forEach(btn => {
+
+  btn.addEventListener(
+    "click",
+    () => showPage(btn.dataset.go)
+  );
+
+});
+
+function showPage(id){
+
+  document.querySelectorAll(".page")
+  .forEach(p => {
+
+    p.classList.toggle(
+      "active",
+      p.id === id
+    );
+
+  });
+
+  document.querySelectorAll(".navbtn")
+  .forEach(b => {
+
+    b.classList.toggle(
+      "active",
+      b.dataset.page === id
+    );
+
+  });
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+/* THEMES */
+
+const themeSelect =
+  document.getElementById("themeSelect");
+
+const savedTheme =
+  localStorage.getItem("sc-theme") ||
+  "dark";
+
+document.documentElement.dataset.theme =
+  savedTheme;
+
+themeSelect.value =
+  savedTheme;
+
+themeSelect.addEventListener(
+  "change",
+  () => {
+
+    document.documentElement.dataset.theme =
+      themeSelect.value;
+
+    localStorage.setItem(
+      "sc-theme",
+      themeSelect.value
+    );
+
+  }
+);
+
+/* PANTHER FACTS */
+
+const facts = [
+
+"“Panther” is commonly used for big cats with a melanistic coat, especially leopards and jaguars.",
+
+"A black panther is usually a leopard or jaguar with a genetic condition called melanism.",
+
+"Jaguars are native to the Americas, while leopards are native to Africa and parts of Asia.",
+
+"Even when a panther looks completely black, its underlying spotted pattern can often still be seen in the right light.",
+
+"Jaguars have one of the strongest bites relative to their size among big cats.",
+
+"Leopards are excellent climbers and may carry prey into trees.",
+
+"Big cats communicate with body language, scent marking and vocalizations.",
+
+"Panthers are generally solitary animals rather than living in large permanent groups.",
+
+"Melanism is the opposite visual effect of albinism: it involves unusually dark pigmentation.",
+
+"The word “panther” is a common name, not the name of one single species.",
+
+"Black jaguars can occur naturally in some wild jaguar populations.",
+
+"Black leopards can occur naturally in wild leopard populations.",
+
+"Big cats have retractable claws that help with climbing, gripping and hunting.",
+
+"Jaguars are the largest cat species native to the Americas.",
+
+"Leopards have a wide geographic range across Africa and parts of Asia.",
+
+"Many big cats are most active around dawn, dusk or at night, depending on habitat and conditions.",
+
+"Panther imagery is often used to represent speed, strength and stealth.",
+
+"Big cats use their tails for balance during movement.",
+
+"Conservation of habitat is one of the biggest factors affecting wild big-cat populations.",
+
+"Every school mascot named a Panther is not necessarily referring to one specific real-world species."
+
+];
+
+let factIndex = 0;
+
+function rotateFact(){
+
+  document.getElementById("fact")
+    .textContent =
+    facts[
+      factIndex++ %
+      facts.length
+    ];
+}
+
+/* COUNTDOWNS */
+
+const events = [
+
+  {
+    id:"winter",
+    title:"Winter Break Begins",
+    date:new Date("2026-12-18T00:00:00-05:00"),
+    desc:"No regular school from December 18 through January 3."
+  },
+
+  {
+    id:"q2",
+    title:"Q2 / Semester 1 Ends",
+    date:new Date("2027-01-15T10:42:00-05:00"),
+    desc:"End of NW2 and the first semester."
+  },
+
+  {
+    id:"q3",
+    title:"Q3 Ends",
+    date:new Date("2027-03-25T14:25:00-04:00"),
+    desc:"End of NW3."
+  },
+
+  {
+    id:"spring",
+    title:"Spring Break Begins",
+    date:new Date("2027-03-26T00:00:00-04:00"),
+    desc:"Spring break follows Q3."
+  },
+
+  {
+    id:"last",
+    title:"Last Day of School",
+    date:SCHOOL_END,
+    desc:"Final scheduled school day of 2026–2027."
+  },
+
+  {
+    id:"fri",
+    title:"Next Friday",
+    date:null,
+    desc:"The next Friday on the calendar."
+  }
+
+];
+
+function nextFriday(){
+
+  const now = new Date();
+
+  const d = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  let add =
+    (5 - d.getDay() + 7) % 7;
+
+  d.setDate(
+    d.getDate()+add
+  );
+
+  d.setHours(
+    23,59,59,999
+  );
+
+  return d;
+}
+
+function eventProgress(ev){
+
+  const start =
+    ev.id === "spring"
+      ? new Date("2027-01-04T07:30:00-05:00")
+      : SCHOOL_START;
+
+  return pct(
+    Date.now()-start.getTime(),
+    ev.date.getTime()-start.getTime()
+  );
+}
+
+function renderCountdowns(){
+
+  const grid =
+    document.getElementById(
+      "countdownGrid"
+    );
+
+  grid.innerHTML = "";
+
+  events.forEach(ev => {
+
+    const d =
+      ev.id === "fri"
+        ? nextFriday()
+        : ev.date;
+
+    const p =
+      eventProgress({
+        ...ev,
+        date:d
+      });
+
+    const card =
+      document.createElement("div");
+
+    card.className =
+      "card";
+
+    card.innerHTML = `
+
+      <div class="label">
+        ${ev.title.toUpperCase()}
+      </div>
+
+      <div
+        class="big"
+        data-event="${ev.id}">
+        ${formatDuration(
+          d - Date.now()
+        )}
+      </div>
+
+      <p>
+        ${fmtDate(d)}
+        <br>
+        ${ev.desc}
+      </p>
+
+      <div class="progress">
+        <div style="width:${p}%"></div>
+      </div>
+
+      <div class="kpi">
+        ${p.toFixed(1)}% completed
+      </div>
+
+      <div class="actions">
+
+        <button
+          class="btn"
+          data-detail="${ev.id}">
+          View details
+        </button>
+
+      </div>
+    `;
+
+    grid.appendChild(card);
+
+  });
+
+  grid.querySelectorAll(
+    "[data-detail]"
+  ).forEach(b => {
+
+    b.addEventListener(
+      "click",
+      () => {
+
+        const ev =
+          events.find(
+            x =>
+              x.id ===
+              b.dataset.detail
+          );
+
+        const d =
+          ev.id === "fri"
+            ? nextFriday()
+            : ev.date;
+
+        showPage("tools");
+
+        document.getElementById(
+          "calcDate"
+        ).value =
+          dateKey(d);
+
+        calculateDate();
+
+      }
+    );
+
+  });
+
+}
+
+/* LIVE SCHOOL STATUS */
+
+const dayBlocks = [
+
+  ["B1","07:30","08:54"],
+  ["Passing","08:54","08:59"],
+  ["B2","08:59","10:23"],
+  ["Passing","10:23","10:28"],
+  ["Seminar","10:28","10:57"],
+  ["Passing","10:57","11:02"],
+  ["Lunch","11:02","11:27"],
+  ["Passing","11:27","11:32"],
+  ["B3","11:32","12:56"],
+  ["Passing","12:56","13:01"],
+  ["B4","13:01","14:25"]
+
+];
+
+const halfBlocks = [
+
+  ["B1","07:30","08:14"],
+  ["Passing","08:14","08:19"],
+  ["B2","08:19","09:03"],
+  ["Passing","09:03","09:08"],
+  ["B3","09:08","09:52"],
+  ["Passing","09:52","09:57"],
+  ["B4","09:57","10:42"]
+
+];
+
+function partsToMin(s){
+
+  const [
+    h,
+    m
+  ] = s.split(":")
+    .map(Number);
+
+  return h*60+m;
+}
+
+function currentStatus(){
+
+  const now =
+    new Date();
+
+  const k =
+    dateKey(now);
+
+  const minutes =
+    now.getHours()*60 +
+    now.getMinutes() +
+    now.getSeconds()/60;
+
+  if(!isSchoolDay(now)){
+
+    if(
+      now <
+      new Date(
+        "2026-08-24T07:30:00-04:00"
+      )
+    ){
+
+      return [
+        "Before School",
+        "School year has not started yet.",
+        null
+      ];
+
+    }
+
+    if(
+      now.getDay()===0 ||
+      now.getDay()===6
+    ){
+
+      return [
+        "Weekend",
+        "No regular classes are scheduled today.",
+        null
+      ];
+
+    }
+
+    if(
+      noSchool.has(k)
+    ){
+
+      return [
+        "No School",
+        "There are no regular classes scheduled today.",
+        null
+      ];
+
+    }
+
+    return [
+      "School Closed",
+      "No regular school-day schedule is active.",
+      null
+    ];
+
+  }
+
+  const blocks =
+    halfDays.has(k)
+      ? halfBlocks
+      : dayBlocks;
+
+  for(
+    const b of blocks
+  ){
+
+    const a =
+      partsToMin(b[1]);
+
+    const z =
+      partsToMin(b[2]);
+
+    if(
+      minutes >= a &&
+      minutes < z
+    ){
+
+      const secondsLeft =
+        z*60 -
+        (
+          now.getHours()*3600 +
+          now.getMinutes()*60 +
+          now.getSeconds()
+        );
+
+      return [
+        `${b[0]} Active`,
+        `This scheduled block ends in ${hms(
+          secondsLeft*1000
+        )}.`,
+        secondsLeft*1000
+      ];
+
+    }
+
+  }
+
+  const first =
+    blocks[0];
+
+  if(
+    minutes <
+    partsToMin(first[1])
+  ){
+
+    const next =
+      partsToMin(first[1])*60 -
+      (
+        now.getHours()*3600 +
+        now.getMinutes()*60 +
+        now.getSeconds()
+      );
+
+    return [
+      "Before School",
+      "The school day starts soon.",
+      next*1000
+    ];
+
+  }
+
+  const last =
+    blocks[blocks.length-1];
+
+  if(
+    minutes >=
+    partsToMin(last[2])
+  ){
+
+    const nextDay =
+      new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()+1,
+        7,30,0
+      );
+
+    while(
+      !isSchoolDay(nextDay)
+    ){
+
+      nextDay.setDate(
+        nextDay.getDate()+1
+      );
+
+    }
+
+    return [
+      "After School",
+      "Today's scheduled school day is complete.",
+      nextDay-now
+    ];
+
+  }
+
+  return [
+    "Between Blocks",
+    "Passing time is underway.",
+    null
+  ];
+}
+
+function updateStatus(){
+
+  const [
+    title,
+    text,
+    timer
+  ] = currentStatus();
+
+  document.getElementById(
+    "statusTitle"
+  ).textContent =
+    title;
+
+  document.getElementById(
+    "statusText"
+  ).textContent =
+    text;
+
+  document.getElementById(
+    "statusTimer"
+  ).textContent =
+    timer === null
+      ? "--:--:--"
+      : hms(timer);
+}
+
+/* HOME + STATS */
+
+function updateHome(){
+
+  const now =
+    new Date();
+
+  document.getElementById(
+    "homeDate"
+  ).textContent =
+    fmtDate(now);
+
+  document.getElementById(
+    "homeTime"
+  ).textContent =
+    now.toLocaleTimeString(
+      "en-US",
+      {
+        timeZone:TZ,
+        hour:"numeric",
+        minute:"2-digit",
+        second:"2-digit"
+      }
+    );
+
+  document.getElementById(
+    "homeLastDay"
+  ).textContent =
+    formatDuration(
+      SCHOOL_END-now
+    );
+
+  const yearPct =
+    pct(
+      now-SCHOOL_START,
+      SCHOOL_END-SCHOOL_START
+    );
+
+  document.getElementById(
+    "yearProgress"
+  ).style.width =
+    yearPct+"%";
+
+  document.getElementById(
+    "yearProgressText"
+  ).textContent =
+    yearPct.toFixed(1)+
+    "% completed";
+
+  document.getElementById(
+    "homeWinter"
+  ).textContent =
+    WINTER_START > now
+      ? formatDuration(
+          WINTER_START-now
+        )
+      : "In progress / passed";
+
+  const winterPct =
+    pct(
+      now-SCHOOL_START,
+      WINTER_START-SCHOOL_START
+    );
+
+  document.getElementById(
+    "winterProgress"
+  ).style.width =
+    Math.min(
+      100,
+      winterPct
+    )+"%";
+
+  document.getElementById(
+    "winterText"
+  ).textContent =
+    WINTER_START > now
+      ? `${winterPct.toFixed(1)}% of the school year elapsed`
+      : "Winter break has started.";
+
+  document.getElementById(
+    "homeDays"
+  ).textContent =
+    countSchoolDays(
+      localDateOnly(now),
+      localDateOnly(SCHOOL_END)
+    );
+}
+
+function updateStats(){
+
+  const now =
+    new Date();
+
+  const days =
+    countSchoolDays(
+      localDateOnly(now),
+      localDateOnly(SCHOOL_END)
+    );
+
+  const cal =
+    Math.max(
+      0,
+      SCHOOL_END-now
+    );
+
+  const schoolMin =
+    schoolMinutesBetween(
+      localDateOnly(now),
+      localDateOnly(SCHOOL_END)
+    );
+
+  const instMin =
+    instructionMinutesBetween(
+      localDateOnly(now),
+      localDateOnly(SCHOOL_END)
+    );
+
+  document.getElementById(
+    "statCalendar"
+  ).textContent =
+    formatDuration(cal);
+
+  document.getElementById(
+    "statSchoolDays"
+  ).textContent =
+    days;
+
+  document.getElementById(
+    "statSchoolHours"
+  ).textContent =
+    (schoolMin/60).toFixed(1)+
+    " h";
+
+  document.getElementById(
+    "statInstruction"
+  ).textContent =
+    instMin+
+    " min";
+
+  const completed =
+    countSchoolDays(
+      localDateOnly(
+        SCHOOL_START
+      ),
+      new Date(
+        now.getTime()-
+        86400000
+      )
+    );
+
+  const dpct =
+    pct(
+      completed,
+      180
+    );
+
+  document.getElementById(
+    "statsProgress"
+  ).style.width =
+    dpct+"%";
+
+  document.getElementById(
+    "statsProgressText"
+  ).textContent =
+    `${completed} of 180 scheduled school days completed • ${dpct.toFixed(1)}%`;
+
+  document.getElementById(
+    "remainingBreakdown"
+  ).innerHTML = `
+
+    <div class="list">
+
+      <div class="row">
+        <strong>Scheduled school days</strong>
+        <span>${days} days</span>
+      </div>
+
+      <div class="row">
+        <strong>Building/scheduled time</strong>
+        <span>
+          ${schoolMin.toLocaleString()}
+          minutes
+          (${(schoolMin/60).toFixed(1)} hours)
+        </span>
+      </div>
+
+      <div class="row">
+        <strong>Class instructional time</strong>
+        <span>
+          ${instMin.toLocaleString()}
+          minutes
+          (${(instMin/60).toFixed(1)} hours)
+        </span>
+      </div>
+
+      <div class="row">
+        <strong>Weekends</strong>
+        <span>
+          Not included in school-day totals
+        </span>
+      </div>
+
+      <div class="row">
+        <strong>Remaining breaks / no-school dates</strong>
+        <span>
+          Winter, MLK, Presidents/PD,
+          Spring, Memorial Day and
+          scheduled no-school dates
+        </span>
+      </div>
+
+      <div class="row">
+        <strong>Calendar time</strong>
+        <span>
+          ${formatDuration(cal)}
+          until the final scheduled end
+        </span>
+      </div>
+
+    </div>
+  `;
+}
+
+function renderMonthTable(){
+
+  const months = [
+    ["December",2026,11],
+    ["January",2027,0],
+    ["February",2027,1],
+    ["March",2027,2],
+    ["April",2027,3],
+    ["May",2027,4],
+    ["June",2027,5]
+  ];
+
+  let rows = "";
+
+  for(
+    const [
+      name,
+      y,
+      m
+    ] of months
+  ){
+
+    let total = 0;
+    let remaining = 0;
+
+    const d =
+      new Date(
+        y,
+        m,
+        1
+      );
+
+    const end =
+      new Date(
+        y,
+        m+1,
+        0
+      );
+
+    while(d <= end){
+
+      if(isSchoolDay(d)){
+
+        total++;
+
+        if(
+          d >=
+          localDateOnly(
+            new Date()
+          )
+        ){
+
+          remaining++;
+
+        }
+
+      }
+
+      d.setDate(
+        d.getDate()+1
+      );
+
+    }
+
+    rows += `
+
+      <tr>
+
+        <td>
+          <strong>
+            ${name} ${y}
+          </strong>
+        </td>
+
+        <td>
+          ${total}
+        </td>
+
+        <td>
+          ${remaining}
+        </td>
+
+      </tr>
+    `;
+  }
+
+  document.getElementById(
+    "monthTable"
+  ).innerHTML = `
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Month</th>
+            <th>School Days</th>
+            <th>Remaining</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+          ${rows}
+        </tbody>
+
+      </table>
+
+    </div>
+  `;
+}
+
+function renderTodaySchedule(){
+
+  const k =
+    dateKey(
+      new Date()
+    );
+
+  if(
+    !isSchoolDay(
+      new Date()
+    )
+  ){
+
+    document.getElementById(
+      "todaySchedule"
+    ).innerHTML = `
+
+      <div class="notice">
+        No regular school schedule
+        is active today.
+      </div>
+    `;
+
+    return;
+  }
+
+  const arr =
+    halfDays.has(k)
+      ? halfSchedule
+      : fullSchedule;
+
+  document.getElementById(
+    "todaySchedule"
+  ).innerHTML = `
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Block</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Minutes</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          ${arr.map(x => `
+
+            <tr>
+
+              <td>
+                <strong>
+                  ${x[0]}
+                </strong>
+              </td>
+
+              <td>
+                ${x[1]}
+              </td>
+
+              <td>
+                ${x[2]}
+              </td>
+
+              <td>
+                ${x[3]}
+              </td>
+
+            </tr>
+
+          `).join("")}
+
+        </tbody>
+
+      </table>
+
+    </div>
+  `;
+}
+
+/* SCHEDULE */
+
+function renderSchedule(half=false){
+
+  const arr =
+    half
+      ? halfSchedule
+      : fullSchedule;
+
+  document.getElementById(
+    "scheduleTotal"
+  ).textContent =
+    (half ? 192 : 415) +
+    " MINUTES";
+
+  document.getElementById(
+    "scheduleHeading"
+  ).textContent =
+    half
+      ? "Half-Day Schedule"
+      : "Full-Day Schedule";
+
+  document.getElementById(
+    "scheduleTable"
+  ).innerHTML = `
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Block</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Length</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          ${arr.map(x => `
+
+            <tr>
+
+              <td>
+                <strong>
+                  ${x[0]}
+                </strong>
+              </td>
+
+              <td>
+                ${x[1]}
+              </td>
+
+              <td>
+                ${x[2]}
+              </td>
+
+              <td>
+                ${x[3]} min
+              </td>
+
+            </tr>
+
+          `).join("")}
+
+        </tbody>
+
+      </table>
+
+    </div>
+  `;
+}
+
+document.getElementById(
+  "fullDayBtn"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "fullDayBtn"
+    ).classList.add(
+      "active"
+    );
+
+    document.getElementById(
+      "halfDayBtn"
+    ).classList.remove(
+      "active"
+    );
+
+    renderSchedule(false);
+
+  }
+);
+
+document.getElementById(
+  "halfDayBtn"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "halfDayBtn"
+    ).classList.add(
+      "active"
+    );
+
+    document.getElementById(
+      "fullDayBtn"
+    ).classList.remove(
+      "active"
+    );
+
+    renderSchedule(true);
+
+  }
+);
+
+/* CALCULATOR */
+
+function calculateDate(){
+
+  const raw =
+    document.getElementById(
+      "calcDate"
+    ).value;
+
+  if(!raw){
+    return;
+  }
+
+  const target =
+    new Date(
+      raw+"T"+
+      (
+        document.getElementById(
+          "calcTime"
+        ).value ||
+        "00:00"
+      )+
+      ":00"
+    );
+
+  const now =
+    new Date();
+
+  const start =
+    localDateOnly(now);
+
+  const tday =
+    localDateOnly(target);
+
+  const direction =
+    target >= now
+      ? "until"
+      : "since";
+
+  const cal =
+    Math.abs(
+      target-now
+    );
+
+  const school =
+    countSchoolDays(
+      direction==="until"
+        ? start
+        : tday,
+      direction==="until"
+        ? tday
+        : start
+    );
+
+  const minutes =
+    schoolMinutesBetween(
+      direction==="until"
+        ? start
+        : tday,
+      direction==="until"
+        ? tday
+        : start
+    );
+
+  const inst =
+    instructionMinutesBetween(
+      direction==="until"
+        ? start
+        : tday,
+      direction==="until"
+        ? tday
+        : start
+    );
+
+  const weekdays =
+    Math.floor(
+      Math.abs(
+        tday-start
+      )/86400000
+    )+1;
+
+  document.getElementById(
+    "calcResult"
+  ).innerHTML = `
+
+    <div class="card">
+
+      <div class="label">
+        ${direction.toUpperCase()}
+      </div>
+
+      <div class="big">
+        ${formatDuration(cal)}
+      </div>
+
+      <p>
+        ${fmtDate(target)}
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="label">
+        CALENDAR DAYS
+      </div>
+
+      <div class="big">
+        ${Math.ceil(
+          cal/86400000
+        )}
+      </div>
+
+      <p>
+        Difference in calendar time.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="label">
+        SCHOOL DAYS
+      </div>
+
+      <div class="big">
+        ${school}
+      </div>
+
+      <p>
+        Scheduled school days
+        in the selected range.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="label">
+        SCHOOL TIME
+      </div>
+
+      <div class="big">
+        ${(minutes/60).toFixed(1)} h
+      </div>
+
+      <p>
+        ${minutes.toLocaleString()}
+        scheduled minutes.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="label">
+        CLASS INSTRUCTION
+      </div>
+
+      <div class="big">
+        ${(inst/60).toFixed(1)} h
+      </div>
+
+      <p>
+        ${inst.toLocaleString()}
+        instructional minutes,
+        excluding passing/seminar/lunch.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="label">
+        WEEKENDS / NON-SCHOOL
+      </div>
+
+      <div class="medium">
+        ${Math.max(
+          0,
+          weekdays-school
+        )} days
+      </div>
+
+      <p>
+        Calendar days in the date range
+        that are not scheduled school days.
+      </p>
+
+    </div>
+  `;
+}
+
+document.getElementById(
+  "calculate"
+).addEventListener(
+  "click",
+  calculateDate
+);
+
+document.getElementById(
+  "useLastDay"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "calcDate"
+    ).value =
+      dateKey(
+        SCHOOL_END
+      );
+
+    document.getElementById(
+      "calcTime"
+    ).value =
+      "10:42";
+
+    calculateDate();
+
+  }
+);
+
+document.getElementById(
+  "useWinter"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "calcDate"
+    ).value =
+      "2026-12-18";
+
+    document.getElementById(
+      "calcTime"
+    ).value =
+      "00:00";
+
+    calculateDate();
+
+  }
+);
+
+/* WEATHER */
+
+let weatherData = null;
+
+function weatherEmoji(text){
+
+  const t =
+    (text || "")
+      .toLowerCase();
+
+  if(t.includes("snow"))
+    return "❄️";
+
+  if(t.includes("thunder"))
+    return "⛈️";
+
+  if(
+    t.includes("rain") ||
+    t.includes("shower")
+  )
+    return "🌧️";
+
+  if(t.includes("cloud"))
+    return "☁️";
+
+  if(t.includes("fog"))
+    return "🌫️";
+
+  if(t.includes("wind"))
+    return "💨";
+
+  if(t.includes("sun"))
+    return "☀️";
+
+  return "🌡️";
+}
+
+async function getWeather(){
+
+  const current =
+    document.getElementById(
+      "weatherCurrent"
+    );
+
+  current.innerHTML =
+    "Loading live National Weather Service data…";
+
+  try{
+
+    const points =
+      await fetch(
+        "https://api.weather.gov/points/42.8423,-84.5691",
+        {
+          headers:{
+            "Accept":
+              "application/geo+json"
+          }
+        }
+      )
+      .then(r => {
+
+        if(!r.ok){
+          throw new Error(
+            "NWS points unavailable"
+          );
+        }
+
+        return r.json();
+
+      });
+
+    const forecastUrl =
+      points.properties.forecast;
+
+    const hourlyUrl =
+      points.properties.forecastHourly;
+
+    const [
+      f,
+      h
+    ] =
+      await Promise.all([
+
+        fetch(
+          forecastUrl,
+          {
+            headers:{
+              "Accept":
+                "application/geo+json"
+            }
+          }
+        ).then(r => {
+
+          if(!r.ok){
+            throw new Error(
+              "Forecast unavailable"
+            );
+          }
+
+          return r.json();
+
+        }),
+
+        fetch(
+          hourlyUrl,
+          {
+            headers:{
+              "Accept":
+                "application/geo+json"
+            }
+          }
+        ).then(r => {
+
+          if(!r.ok){
+            throw new Error(
+              "Hourly unavailable"
+            );
+          }
+
+          return r.json();
+
+        })
+
+      ]);
+
+    weatherData = {
+      f:f.properties.periods,
+      h:h.properties.periods
+    };
+
+    renderWeather();
+
+  }
+  catch(err){
+
+    current.innerHTML = `
+
+      <div class="notice">
+
+        <strong>
+          Weather could not be loaded right now.
+        </strong>
+
+        <br>
+
+        The National Weather Service request
+        failed. Try Refresh weather again.
+        No weather values are being invented.
+
+      </div>
+    `;
+
+    document.getElementById(
+      "weatherForecast"
+    ).innerHTML = "";
+
+    document.getElementById(
+      "snowRisk"
+    ).textContent =
+      "--%";
+
+    document.getElementById(
+      "snowRiskText"
+    ).textContent =
+      "No live forecast available.";
+
+  }
+}
+
+function renderWeather(){
+
+  const p =
+    weatherData.f;
+
+  const h =
+    weatherData.h;
+
+  const now =
+    h[0] ||
+    p[0];
+
+  document.getElementById(
+    "weatherCurrent"
+  ).innerHTML = `
+
+    <div class="weather-current">
+
+      <div class="weather-icon">
+        ${weatherEmoji(
+          now.shortForecast
+        )}
+      </div>
+
+      <div>
+
+        <div class="label">
+          CURRENT / NEXT NWS PERIOD
+        </div>
+
+        <div
+          class="big"
+          style="font-size:34px">
+
+          ${now.temperature}°${now.temperatureUnit}
+
+        </div>
+
+        <div class="medium">
+          ${now.shortForecast}
+        </div>
+
+        <p>
+          ${now.detailedForecast || ""}
+        </p>
+
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById(
+    "weatherForecast"
+  ).innerHTML = `
+
+    <div class="forecast">
+
+      ${p.slice(0,7).map(
+        x => `
+
+          <div class="day">
+
+            <div class="date">
+              ${x.name}
+            </div>
+
+            <div class="temps">
+              ${x.temperature}°${x.temperatureUnit}
+            </div>
+
+            <div>
+              ${weatherEmoji(
+                x.shortForecast
+              )}
+              ${x.shortForecast}
+            </div>
+
+            <small>
+              ${x.windSpeed}
+              ${x.windDirection}
+
+              <br>
+
+              ${x.detailedForecast}
+            </small>
+
+          </div>
+        `
+      ).join("")}
+
+    </div>
+  `;
+
+  let snow = 0;
+  let precip = 0;
+  let cold = 0;
+  let wintry = 0;
+
+  h.slice(0,48)
+    .forEach(x => {
+
+      const t =
+        x.temperature;
+
+      if(t <= 32){
+        cold++;
+      }
+
+      if(
+        /snow|sleet|freezing/i
+        .test(
+          x.shortForecast
+        )
+      ){
+
+        wintry++;
+
+      }
+
+      const pp =
+        x.probabilityOfPrecipitation?.value ||
+        0;
+
+      precip =
+        Math.max(
+          precip,
+          pp
+        );
+
+      if(
+        /snow/i.test(
+          x.shortForecast
+        )
+      ){
+
+        snow++;
+
+      }
+
+    });
+
+  let risk =
+    Math.min(
+      95,
+      Math.round(
+        snow*2 +
+        wintry*2 +
+        Math.max(
+          0,
+          precip-30
+        )*.25 +
+        (cold>12 ? 10 : 0)
+      )
+    );
+
+  document.getElementById(
+    "snowRisk"
+  ).textContent =
+    risk+"%";
+
+  document.getElementById(
+    "snowRiskText"
+  ).textContent =
+
+    risk < 20
+      ? "Low forecast-based concern."
+      : risk < 45
+        ? "Some winter-weather factors are present."
+        : risk < 70
+          ? "Elevated winter-weather factors are present."
+          : "High winter-weather factors are present. This is only an unofficial estimate.";
+
+  const firstTemp =
+    h[0]?.temperature;
+
+  document.getElementById(
+    "commuteWatch"
+  ).textContent =
+    firstTemp != null &&
+    firstTemp <= 32
+      ? "Freezing temperatures possible"
+      : "No immediate freezing-temperature flag";
+
+  document.getElementById(
+    "commuteText"
+  ).textContent =
+    h[0]?.shortForecast ||
+    "Live hourly forecast unavailable.";
+}
+
+document.getElementById(
+  "refreshWeather"
+).addEventListener(
+  "click",
+  getWeather
+);
+
+document.getElementById(
+  "weatherView7"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "weatherForecast"
+    ).scrollIntoView({
+      behavior:"smooth"
+    });
+
+  }
+);
+
+document.getElementById(
+  "weatherViewRisk"
+).addEventListener(
+  "click",
+  () => {
+
+    document.getElementById(
+      "snowRisk"
+    ).scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+
+  }
+);
+
+/* STARTUP */
+
+function tick(){
+
+  updateStatus();
+
+  updateHome();
+
+  updateStats();
+
+  document.querySelectorAll(
+    "[data-event]"
+  ).forEach(el => {
+
+    const ev =
+      events.find(
+        x =>
+          x.id ===
+          el.dataset.event
+      );
+
+    if(!ev){
+      return;
+    }
+
+    const d =
+      ev.id === "fri"
+        ? nextFriday()
+        : ev.date;
+
+    el.textContent =
+      formatDuration(
+        d-Date.now()
+      );
+
+  });
+
+}
+
+renderCountdowns();
+renderMonthTable();
+renderTodaySchedule();
+renderSchedule(false);
+rotateFact();
+
+document.getElementById(
+  "calcDate"
+).value =
+  dateKey(
+    SCHOOL_END
+  );
+
+document.getElementById(
+  "calcTime"
+).value =
+  "10:42";
+
+calculateDate();
+getWeather();
+tick();
+
+setInterval(
+  tick,
+  1000
+);
+
+setInterval(
+  rotateFact,
+  12000
+);
+
+setInterval(
+  getWeather,
+  30*60*1000
+);
+
+</script>
+
+</body>
+</html>
